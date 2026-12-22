@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import {
   Activity, AlertTriangle, Boxes, Package,
-  Search, RefreshCw, Pill, Plus, X, Pencil, Trash2
+  Search, RefreshCw, Pill, Plus, X, Pencil, Trash2, FileText
 } from "lucide-react";
 import "./App.css";
 import { apiFetch } from "./api";
@@ -25,6 +25,7 @@ const formatPrice = (price) => {
 
 const emptyForm = {
   name: "",
+  manufacturer: "",
   strength: "",
   dosage_form: "",
   ndc: "",
@@ -51,6 +52,15 @@ function App() {
   const [medications, setMedications] = useState([]);
   const [search, setSearch] = useState("");
   const [activePage, setActivePage] = useState("medications");
+
+  const [invoiceFile, setInvoiceFile] = useState(null);
+  const [invoiceLoading, setInvoiceLoading] = useState(false);
+  const [invoiceData, setInvoiceData] = useState(null);
+  const [invoiceMatches, setInvoiceMatches] = useState([]);
+  const [invoiceMatchLoading, setInvoiceMatchLoading] = useState(false);
+  const [invoiceMatchError, setInvoiceMatchError] = useState("");
+  const [invoiceManualMatches, setInvoiceManualMatches] = useState({});
+  const [invoiceError, setInvoiceError] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,6 +71,7 @@ function App() {
     medication_id: "",
     movement_type: "received",
     quantity: "",
+    bottle_count: "",
     reason: "",
   });
   const [stockError, setStockError] = useState("");
@@ -93,11 +104,32 @@ function App() {
 
     setIsDemo(false);
     setIsAuthenticated(false);
+
+    setMedications([]);
+    setMovements([]);
+    setActivePage("medications");
+    setActiveFilter("all");
+    setSearch("");
+    setError("");
+
+    setShowAddForm(false);
+    setShowStockForm(false);
+    setEditingId(null);
+    setFormData({ ...emptyForm });
+
+    setInvoiceFile(null);
+    setInvoiceData(null);
+    setInvoiceMatches([]);
+    setInvoiceManualMatches({});
+    setInvoiceError("");
+    setInvoiceMatchError("");
+
     setAuthForm({
       store_name: "",
       email: "",
       password: "",
     });
+
     setAuthMode("login");
     setAuthError("");
   };
@@ -174,8 +206,6 @@ function App() {
       setIsDemo(true);
       setIsAuthenticated(true);
 
-      await loadMedications();
-      await fetchMovements();
     } catch (error) {
       setAuthError(error.message || "Could not start demo.");
     } finally {
@@ -224,8 +254,7 @@ function App() {
 
       setIsDemo(false);
       setIsAuthenticated(true);
-      await loadMedications();
-      await fetchMovements();
+
     } catch (error) {
       setAuthError(error.message || "Something went wrong.");
     } finally {
@@ -330,7 +359,7 @@ function App() {
       setMedications(await response.json());
     } catch {
       setError(
-        "Unable to connect to the API. Make sure your FastAPI server is running."
+        "Unable to load inventory. Please click Refresh to try again."
       );
     } finally {
       setLoading(false);
@@ -338,9 +367,11 @@ function App() {
   }
 
   useEffect(() => {
+    if (!isAuthenticated) return;
+
     loadMedications();
     fetchMovements();
-  }, []);
+  }, [isAuthenticated]);
 
   function handleEditMedication(med) {
     setEditingId(med.id);
@@ -351,6 +382,7 @@ function App() {
 
     setFormData({
       name: med.name ?? "",
+      manufacturer: med.manufacturer ?? "",
       strength: med.strength ?? "",
       dosage_form: med.dosage_form ?? "",
       ndc: med.ndc ?? "",
@@ -523,6 +555,7 @@ function App() {
 
     const payload = {
       name: formData.name.trim(),
+      manufacturer: formData.manufacturer.trim() || null,
       strength: formData.strength.trim(),
       dosage_form: formData.dosage_form,
       ndc: formData.ndc.trim() || null,
@@ -591,7 +624,12 @@ function App() {
 
 
   const filtered = medications.filter((med) => {
-    const matchesSearch = [med.name, med.ndc, med.supplier].some((value) =>
+    const matchesSearch = [
+      med.name,
+      med.manufacturer,
+      med.ndc,
+      med.supplier,
+    ].some((value) =>
       value?.toLowerCase().includes(search.toLowerCase())
     );
 
@@ -653,6 +691,33 @@ function App() {
     0
   );
 
+  const matchInvoiceMedications = async (medications) => {
+    setInvoiceMatchLoading(true);
+    setInvoiceMatchError("");
+    setInvoiceMatches([]);
+
+    try {
+      const response = await apiFetch("/invoices/match", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ medications }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not match medications to inventory.");
+      }
+
+      const data = await response.json();
+      setInvoiceMatches(data.matches ?? []);
+    } catch (error) {
+      setInvoiceMatchError(error.message);
+    } finally {
+      setInvoiceMatchLoading(false);
+    }
+  };
+
   const fetchMovements = async () => {
     try {
       const response = await apiFetch("/stock-movements");
@@ -686,6 +751,45 @@ function App() {
       setStockError("");
       setStockSuccess("");
       return;
+    }
+
+    if (
+      stockForm.movement_type === "received" &&
+      stockForm.bottle_count !== ""
+    ) {
+      const bottleCount = Number(stockForm.bottle_count);
+
+      const selectedMedication = medications.find(
+        (med) => String(med.id) === String(stockForm.medication_id)
+      );
+
+      const packageSize = Number(selectedMedication?.package_size);
+      if (
+        selectedMedication?.package_size == null ||
+        selectedMedication.package_size === ""
+      ) {
+        setStockError(
+          "This medication doesn't have a package size. Edit the medication to enter pills per bottle, or clear Number of bottles and enter individual pills instead."
+        );
+        return;
+      }
+
+      if (!Number.isInteger(bottleCount) || bottleCount <= 0) {
+        setStockError("Please enter a valid number of bottles.");
+        return;
+      }
+
+      if (!Number.isInteger(packageSize) || packageSize <= 0) {
+        setStockError(
+          "This medication needs a valid package size before receiving bottles. Edit the medication or enter the quantity in individual pills."
+        );
+        return;
+      }
+
+      if (Number(stockForm.quantity) !== bottleCount * packageSize) {
+        setStockError("The calculated pill quantity is incorrect. Please re-enter the number of bottles.");
+        return;
+      }
     }
 
     const quantity = Number(stockForm.quantity);
@@ -744,6 +848,7 @@ function App() {
         medication_id: "",
         movement_type: "received",
         quantity: "",
+        bottle_count: "",
         reason: "",
       });
 
@@ -937,14 +1042,23 @@ function App() {
               </form>
 
               {authMode === "login" && (
-                <button
-                  type="button"
-                  className="demo-button"
-                  onClick={handleDemoLogin}
-                  disabled={authLoading}
-                >
-                  {authLoading ? "Opening demo..." : "Try Demo — No Login Required"}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="demo-button"
+                    onClick={handleDemoLogin}
+                    disabled={authLoading}
+                  >
+                    {authLoading
+                      ? "Connecting to server..."
+                      : "Try Demo — No Login Required"}
+                  </button>
+
+                  <p className="demo-loading-note">
+                    Explore MedStock with sample pharmacy data.
+                    The initial connection may take a minute or longer.
+                  </p>
+                </>
               )}
 
               <div className="auth-switch">
@@ -1012,6 +1126,15 @@ function App() {
             <Activity size={16} />
             Stock History
           </button>
+
+          <button
+            type="button"
+            className={`subnav-item ${activePage === "invoices" ? "selected" : ""}`}
+            onClick={() => setActivePage("invoices")}
+          >
+            <FileText size={16} />
+            Invoices
+          </button>
         </div>
 
         <button
@@ -1054,41 +1177,45 @@ function App() {
             >
               <RefreshCw size={16} /> Refresh
             </button>
-              <>
-              <button
-                type="button"
-                className="refresh-button"
-                onClick={() => {
-                  setStockForm({
-                    medication_id: "",
-                    movement_type: "received",
-                    quantity: "",
-                    reason: "",
-                  });
-                  setStockError("");
-                  setStockSuccess("");
-                  setInvalidStockFields([]);
-                  setShowStockForm(true);
-                }}
-              >
-                <Plus size={17} /> Record stock
-              </button>
 
-              <button
-                type="button"
-                className="add-button"
-                onClick={() => {
-                  setEditingId(null);
-                  setFormData({ ...emptyForm });
-                  setFormError("");
-                  setFormSuccess("");
-                  setInvalidFields([]);
-                  setShowAddForm(true);
-                }}
-              >
+            {!isDemo && (
+              <>
+                <button
+                  type="button"
+                  className="refresh-button"
+                  onClick={() => {
+                    setStockForm({
+                      medication_id: "",
+                      movement_type: "received",
+                      quantity: "",
+                      bottle_count: "",
+                      reason: "",
+                    });
+                    setStockError("");
+                    setStockSuccess("");
+                    setInvalidStockFields([]);
+                    setShowStockForm(true);
+                  }}
+                >
+                  <Plus size={17} /> Record stock
+                </button>
+
+                <button
+                  type="button"
+                  className="add-button"
+                  onClick={() => {
+                    setEditingId(null);
+                    setFormData({ ...emptyForm });
+                    setFormError("");
+                    setFormSuccess("");
+                    setInvalidFields([]);
+                    setShowAddForm(true);
+                  }}
+                >
                   <Plus size={17} /> Add medication
                 </button>
               </>
+            )}
           </div>
         </header>
         
@@ -1178,6 +1305,22 @@ function App() {
                       Please fill out this field.
                     </span>
                   )}
+                </label>
+
+                <label>
+                  Manufacturer
+                  <input
+                    name="manufacturer"
+                    value={formData.manufacturer}
+                    onChange={(event) => {
+                      setFormData((previous) => ({
+                        ...previous,
+                        manufacturer: event.target.value.toUpperCase(),
+                      }));
+                    }}
+                    maxLength={100}
+                    placeholder="e.g. TEVA, ASCEND, GRANULES"
+                  />
                 </label>
 
                 <label>
@@ -1500,10 +1643,28 @@ function App() {
                   <select
                     value={stockForm.medication_id}
                     onChange={(event) => {
-                      setStockForm((previous) => ({
-                        ...previous,
-                        medication_id: event.target.value,
-                      }));
+                      const selectedMedication = medications.find(
+                        (med) => String(med.id) === event.target.value
+                      );
+
+                      setStockForm((previous) => {
+                        const bottleCount = Number(previous.bottle_count);
+                        const packageSize = Number(selectedMedication?.package_size);
+
+                        return {
+                          ...previous,
+                          medication_id: event.target.value,
+                          quantity:
+                            previous.movement_type === "received" &&
+                            previous.bottle_count !== "" &&
+                            Number.isInteger(bottleCount) &&
+                            bottleCount > 0 &&
+                            Number.isInteger(packageSize) &&
+                            packageSize > 0
+                              ? String(bottleCount * packageSize)
+                              : "",
+                        };
+                      });
 
                       setInvalidStockFields((previous) =>
                         previous.filter((field) => field !== "medication_id")
@@ -1519,7 +1680,10 @@ function App() {
                     <option value="">Select a medication</option>
                     {medications.map((med) => (
                       <option key={med.id} value={med.id}>
-                        {med.name} (Current stock: {med.quantity})
+                        {med.name}
+                        {med.manufacturer ? ` — ${med.manufacturer}` : ""}
+                        {med.ndc ? ` — NDC: ${med.ndc}` : ""}
+                        {` (Stock: ${med.quantity})`}
                       </option>
                     ))}
                     </select>
@@ -1536,12 +1700,16 @@ function App() {
                   Movement type *
                   <select
                     value={stockForm.movement_type}
-                    onChange={(event) =>
+                    onChange={(event) => {
                       setStockForm((previous) => ({
                         ...previous,
                         movement_type: event.target.value,
-                      }))
-                    }
+                        bottle_count: "",
+                        quantity: "",
+                      }));
+
+                      setInvalidStockFields([]);
+                    }}
                     required
                   >
                     <option value="received">Receive stock</option>
@@ -1549,6 +1717,47 @@ function App() {
                     <option value="adjustment">Adjust to actual quantity</option>
                   </select>
                 </label>
+
+                {stockForm.movement_type === "received" && (
+                  <label>
+                    Number of bottles
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      placeholder="e.g. 3"
+                      value={stockForm.bottle_count}
+                      onChange={(event) => {
+                        const bottleCount = event.target.value;
+
+                        const selectedMedication = medications.find(
+                          (med) => String(med.id) === String(stockForm.medication_id)
+                        );
+
+                        const packageSize = Number(selectedMedication?.package_size);
+
+                        setStockForm((previous) => ({
+                          ...previous,
+                          bottle_count: bottleCount,
+                          quantity:
+                            bottleCount !== "" &&
+                            Number.isInteger(Number(bottleCount)) &&
+                            Number(bottleCount) > 0 &&
+                            Number.isInteger(packageSize) &&
+                            packageSize > 0
+                              ? String(Number(bottleCount) * packageSize)
+                              : "",
+                        }));
+
+                        setStockError("");
+
+                        setInvalidStockFields((previous) =>
+                          previous.filter((field) => field !== "quantity")
+                        );
+                      }}
+                    />
+                  </label>
+                )}
 
                 <label>
                   {stockForm.movement_type === "adjustment"
@@ -1559,6 +1768,10 @@ function App() {
                     min={stockForm.movement_type === "adjustment" ? "0" : "0.01"}
                     step="any"
                     value={stockForm.quantity}
+                    readOnly={
+                      stockForm.movement_type === "received" &&
+                      stockForm.bottle_count !== ""
+                    }
                     onChange={(event) => {
                       setStockForm((previous) => ({
                         ...previous,
@@ -1593,7 +1806,7 @@ function App() {
                   <input
                     type="text"
                     maxLength={255}
-                    placeholder="e.g. Demo delivery"
+                    placeholder="e.g. Delivery"
                     value={stockForm.reason}
                     onChange={(event) =>
                       setStockForm((previous) => ({
@@ -1731,7 +1944,7 @@ function App() {
             <div className="search-box">
               <Search size={18} />
               <input
-                placeholder="Search medication, NDC, or supplier..."
+                placeholder="Search medication, manufacturer, NDC, or supplier..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
@@ -1748,13 +1961,14 @@ function App() {
                 <thead>
                   <tr>
                     <th>Medication</th>
+                    <th>Manufacturer</th>
                     <th>NDC</th>
                     <th>In stock</th>
                     <th>Reorder at</th>
                     <th>Unit price</th>
                     <th>Expiration</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    {!isDemo && <th>Actions</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -1769,9 +1983,18 @@ function App() {
                         <td>
                           <div className="med-name">
                             <span className="med-icon"><Pill size={16} /></span>
-                            <strong>{med.name}</strong>
+                            <div className="med-info">
+                              <strong>{med.name}</strong>
+
+                              <span className="med-details">
+                                {[med.strength, med.dosage_form]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </span>
+                            </div>
                           </div>
                         </td>
+                        <td className="muted">{med.manufacturer || "—"}</td>
                         <td className="muted">{med.ndc || "—"}</td>
                         <td><strong>{med.quantity}</strong></td>
                         <td>{med.reorder_level}</td>
@@ -1784,34 +2007,36 @@ function App() {
                               ? <span className="status low">Low stock</span>
                               : <span className="status good">In stock</span>}
                         </td>
-                        <td>
-                          <div className="row-actions">
-                            <button
-                              type="button"
-                              className="edit-button"
-                              onClick={() => handleEditMedication(med)}
+                        {!isDemo && (
+                          <td>
+                            <div className="row-actions">
+                              <button
+                                type="button"
+                                className="edit-button"
+                                onClick={() => handleEditMedication(med)}
                               >
-                              <Pencil size={14} />
-                              Edit
-                            </button>
+                                <Pencil size={14} />
+                                Edit
+                              </button>
 
-                            <button
-                              type="button"
-                              className="delete-button"
-                              onClick={() => handleDeleteMedication(med)}
-                              aria-label={`Delete ${med.name}`}
-                              title="Delete medication"
-                            >
-                              <Trash2 size={14} />
-                            </button>
-                          </div>
-                        </td>
+                              <button
+                                type="button"
+                                className="delete-button"
+                                onClick={() => handleDeleteMedication(med)}
+                                aria-label={`Delete ${med.name}`}
+                                title="Delete medication"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
                   {filtered.length === 0 && (
                     <tr>
-                      <td colSpan="8" className="empty-state">
+                      <td colSpan={isDemo ? 8 : 9} className="empty-state">
                         No matching medications found.
                       </td>
                     </tr>
@@ -1823,6 +2048,756 @@ function App() {
         </section>
 
         </>
+        )}
+
+
+        {/* INVOICES PAGE */}
+        {activePage === "invoices" && isDemo && (
+          <section className="inventory-panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Invoices</h2>
+                <p>AI-powered invoice processing</p>
+              </div>
+            </div>
+
+            <div className="invoice-upload-section">
+              <FileText size={40} />
+              <h3>Automated invoice processing</h3>
+
+              <p>
+                Upload wholesaler invoices to automatically extract
+                medication names, NDCs, quantities, and prices.
+                Review extracted information and match medications
+                to existing inventory.
+              </p>
+
+              <p>
+                Invoice processing is disabled in demo mode.
+                Create an account to access this feature.
+              </p>
+            </div>
+          </section>
+        )}
+
+        {activePage === "invoices" && !isDemo && (
+          <section className="inventory-panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Invoices</h2>
+                <p>
+                  Upload wholesaler invoices to automatically record
+                  medications received.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className={`invoice-upload-section ${
+                invoiceData ? "invoice-upload-processed" : ""
+              }`}
+            >
+              {!invoiceData && (
+                <>
+                  <FileText size={40} />
+
+                  <h3>Upload an invoice</h3>
+
+                  <p>
+                    Upload a PDF or image of your wholesaler invoice.
+                    MedStock will extract the medications, quantities,
+                    and prices for your review.
+                  </p>
+                </>
+              )}
+
+              {!invoiceFile && (
+                <label className="add-button" style={{ cursor: "pointer" }}>
+                  <Plus size={17} />
+                  Upload Invoice
+
+                  <input
+                    type="file"
+                    accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+                    style={{ display: "none" }}
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+
+                      if (!file) return;
+
+                      const allowedTypes = [
+                        "application/pdf",
+                        "image/png",
+                        "image/jpeg",
+                      ];
+
+                      const maxSize = 10 * 1024 * 1024; // 10 MB
+
+                      if (!allowedTypes.includes(file.type)) {
+                        alert("Please upload a PDF, PNG, JPG, or JPEG file.");
+                        event.target.value = "";
+                        return;
+                      }
+
+                      if (file.size > maxSize) {
+                        alert("Invoice files must be 10 MB or smaller.");
+                        event.target.value = "";
+                        return;
+                      }
+
+                      setInvoiceFile(file);
+                      event.target.value = "";
+                    }}
+                  />
+                </label>
+              )}
+              
+              {invoiceFile && (
+                <div className="selected-invoice">
+                  <FileText size={20} />
+
+                  <div>
+                    <strong>Selected invoice</strong>
+                    <p>{invoiceFile.name}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="modal-close"
+                    aria-label="Remove selected invoice"
+                    title="Remove invoice"
+                    onClick={() => {
+                      setInvoiceFile(null);
+                      setInvoiceData(null);
+                      setInvoiceError("");
+                    }}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              )}
+
+              {invoiceFile && !invoiceData && (
+                <button
+                  type="button"
+                  className="add-button"
+                  disabled={invoiceLoading}
+                  onClick={async () => {
+                    if (!invoiceFile) return;
+
+                    const formData = new FormData();
+                    formData.append("file", invoiceFile);
+
+                    try {
+                      setInvoiceLoading(true);
+                      setInvoiceData(null);
+                      setInvoiceError("");
+
+                      const response = await apiFetch("/invoices/upload", {
+                        method: "POST",
+                        body: formData,
+                      });
+
+                      const data = await response.json();
+
+                      if (!response.ok) {
+                        throw new Error(
+                          typeof data.detail === "string"
+                            ? data.detail
+                            : JSON.stringify(data.detail || "Could not upload invoice.")
+                        );
+                      }
+
+                      setInvoiceData(data.extracted_data);
+                      setInvoiceError("");
+
+                      await matchInvoiceMedications(
+                        data.extracted_data.medications ?? []
+                      );
+                    } catch (error) {
+                      setInvoiceData(null);
+                      setInvoiceError(error.message || "Failed to process invoice.");
+                    } finally {
+                      setInvoiceLoading(false);
+                    }
+                  }}
+                >
+                  <FileText size={17} />
+                  {invoiceLoading ? "Processing..." : "Process Invoice"}
+                </button>
+              )}
+            </div>
+
+            {invoiceError && (
+              <p style={{ color: "#dc2626", marginTop: 16 }}>
+                {invoiceError}
+              </p>
+            )}
+
+            {invoiceData && (
+              <div className="card" style={{ marginTop: 24 }}>
+                <div className="invoice-review-header">
+                  <div className="invoice-review-title">
+                    <div>
+                      <h2>Review Extracted Invoice</h2>
+                      <p>Verify the extracted details before updating inventory.</p>
+                    </div>
+
+                    <span className="invoice-document-badge">
+                      {invoiceData.document_type || "Unknown document"}
+                    </span>
+                  </div>
+
+                  <div className="invoice-info-grid">
+                    <div className="invoice-info-card">
+                      <span>SUPPLIER</span>
+
+                      <input
+                        type="text"
+                        value={invoiceData.supplier ?? ""}
+                        placeholder="Enter supplier name"
+                        onChange={(event) => {
+                          setInvoiceData((previous) => ({
+                            ...previous,
+                            supplier: event.target.value,
+                          }));
+                        }}
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #dbe3ed",
+                          borderRadius: "6px",
+                          fontSize: "14px",
+                          marginTop: "6px",
+                        }}
+                      />
+                    </div>
+
+                    <div className="invoice-info-card">
+                      <span>INVOICE NUMBER (OPTIONAL)</span>
+
+                      <input
+                        type="text"
+                        value={invoiceData.invoice_number ?? ""}
+                        placeholder="Enter invoice number (optional)"
+                        onChange={(event) => {
+                          setInvoiceData((previous) => ({
+                            ...previous,
+                            invoice_number: event.target.value,
+                          }));
+                        }}
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #dbe3ed",
+                          borderRadius: "6px",
+                          fontSize: "14px",
+                          marginTop: "6px",
+                        }}
+                      />
+                    </div>
+
+                    <div className="invoice-info-card">
+                      <span>INVOICE DATE</span>
+
+                      <input
+                        type="date"
+                        value={invoiceData.invoice_date ?? ""}
+                        onChange={(event) => {
+                          setInvoiceData((previous) => ({
+                            ...previous,
+                            invoice_date: event.target.value,
+                          }));
+                        }}
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #dbe3ed",
+                          borderRadius: "6px",
+                          fontSize: "14px",
+                          marginTop: "6px",
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ overflowX: "auto", marginTop: 20 }}>
+                  <table className="invoice-review-table">
+                    <thead>
+                      <tr>
+                        <th>Medication</th>
+                        <th>Manufacturer</th>
+                        <th>NDC</th>
+                        <th>Quantity</th>
+                        <th>Package Size</th>
+                        <th>Unit</th>
+                        <th>Price/Package</th>
+                        <th>Total Price</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {(invoiceData.medications || []).map((med, index) => (
+                        <tr key={index}>
+                          <td>
+                            <input
+                              type="text"
+                              value={med.name}
+                              onChange={(event) => {
+                                const updatedMedications = [...invoiceData.medications];
+
+                                updatedMedications[index] = {
+                                  ...updatedMedications[index],
+                                  name: event.target.value,
+                                };
+
+                                setInvoiceData({
+                                  ...invoiceData,
+                                  medications: updatedMedications,
+                                });
+                              }}
+                              style={{
+                                width: "100%",
+                                minWidth: "200px",
+                                padding: "8px",
+                                border: "1px solid #dbe3ed",
+                                borderRadius: "6px",
+                                fontSize: "13px",
+                                                            }}
+                            />
+
+                            {invoiceMatchLoading && (
+                              <span className="invoice-match-warning">
+                                Checking inventory...
+                              </span>
+                            )}
+
+                            {!invoiceMatchLoading &&
+                              invoiceMatches[index]?.match_status === "matched" && (
+                                <div>
+                                  <span className="invoice-match-success">
+                                    ✓ Matched in inventory
+                                  </span>
+
+                                  <div
+                                    style={{
+                                      fontSize: "12px",
+                                      color: "#64748b",
+                                      marginTop: "5px",
+                                    }}
+                                  >
+                                    <strong>
+                                      {invoiceMatches[index].inventory_match?.name}
+                                    </strong>
+
+                                    <div>
+                                      Manufacturer:{" "}
+                                      {invoiceMatches[index].inventory_match?.manufacturer || "Unknown"}
+                                    </div>
+
+                                    <div>
+                                      NDC: {invoiceMatches[index].inventory_match?.ndc || "Not available"}
+                                    </div>
+                                    {med.package_size !== null &&
+                                      med.package_size !== undefined &&
+                                      med.package_size !== "" &&
+                                      invoiceMatches[index].inventory_match?.package_size != null &&
+                                      Number.isFinite(Number(med.package_size)) &&
+                                      Number(med.package_size) > 0 &&
+                                      Number(med.package_size) !==
+                                        Number(invoiceMatches[index].inventory_match.package_size) && (
+                                        <div
+                                          style={{
+                                            marginTop: "6px",
+                                            color: "#b45309",
+                                            fontSize: "12px",
+                                            fontWeight: 500,
+                                          }}
+                                        >
+                                          ⚠ Package size mismatch — Invoice: {med.package_size},
+                                          Inventory: {invoiceMatches[index].inventory_match.package_size}.
+                                          Please verify before updating stock.
+                                        </div>
+                                      )}
+                                    {med.manufacturer?.trim() &&
+                                      invoiceMatches[index].inventory_match?.manufacturer?.trim() &&
+                                      med.manufacturer.trim().toUpperCase() !==
+                                        invoiceMatches[index].inventory_match.manufacturer.trim().toUpperCase() && (
+                                        <div
+                                          style={{
+                                            marginTop: "6px",
+                                            color: "#b45309",
+                                            fontSize: "12px",
+                                            fontWeight: 500,
+                                          }}
+                                        >
+                                          ⚠ Manufacturer mismatch — please verify before updating inventory.
+                                        </div>
+                                      )}
+                                  </div>
+                                </div>
+                              )}
+
+                            {!invoiceMatchLoading &&
+                              invoiceMatches[index]?.match_status === "multiple_matches" && (
+                                <span className="invoice-match-warning">
+                                  ⚠ Multiple matches — review needed
+                                </span>
+                              )}
+
+                            {!invoiceMatchLoading &&
+                              invoiceMatches[index]?.match_status === "not_found" && (
+                                <div
+                                  style={{
+                                    marginTop: "6px",
+                                    fontSize: "12px",
+                                  }}
+                                >
+                                  <span className="invoice-match-warning">
+                                    ⚠ Not found in inventory
+                                  </span>
+
+                                  <div
+                                    style={{
+                                      marginTop: "4px",
+                                      color: "#64748b",
+                                    }}
+                                  >
+                                    {med.ndc?.trim()
+                                      ? "No inventory record matches this NDC. Review this medication before creating a new inventory record."
+                                      : "NDC is missing. Enter and verify the NDC before adding this medication to inventory."}
+                                  </div>
+                                </div>
+                              )}
+                            
+                            {!invoiceMatchLoading &&
+                              invoiceMatches[index]?.match_status === "not_found" && (
+                                <label
+                                  style={{
+                                    display: "block",
+                                    marginTop: "8px",
+                                    fontSize: "12px",
+                                    color: "#475569",
+                                  }}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={invoiceManualMatches[index] === "new"}
+                                    onChange={(event) => {
+                                      setInvoiceManualMatches((previous) => ({
+                                        ...previous,
+                                        [index]: event.target.checked ? "new" : "",
+                                      }));
+                                    }}
+                                    style={{ marginRight: "6px" }}
+                                  />
+                                  Create new inventory medication
+                                </label>
+                              )}
+
+                            {!invoiceMatchLoading &&
+                              invoiceMatches[index] &&
+                              invoiceMatches[index].match_status !== "matched" && (
+                              <select
+                                className="invoice-manual-match"
+                                value={
+                                  invoiceManualMatches[index] === "new"
+                                    ? ""
+                                    : invoiceManualMatches[index] ?? ""
+                                }
+                                onChange={(event) => {
+                                  const selectedMedicationId = event.target.value;
+
+                                  setInvoiceManualMatches((previous) => ({
+                                    ...previous,
+                                    [index]: selectedMedicationId,
+                                  }));
+                                }}
+                              >
+                                <option value="">Select inventory medication...</option>
+
+                                {medications
+                                  .filter((item) => {
+                                    const invoiceNdc = String(med.ndc ?? "").replace(/\D/g, "");
+                                    const inventoryNdc = String(item.ndc ?? "").replace(/\D/g, "");
+
+                                    // Only allow an exact NDC match when the invoice has an NDC.
+                                    if (invoiceNdc) {
+                                      return invoiceNdc === inventoryNdc;
+                                    }
+
+                                    // Missing NDC requires manual review.
+                                    return true;
+                                  })
+                                  .map((item) => (
+                                    <option key={item.id} value={item.id}>
+                                      {item.name}
+                                      {item.manufacturer ? ` — ${item.manufacturer}` : " — Unknown manufacturer"}
+                                      {` — NDC: ${item.ndc || "Not available"}`}
+                                      {` — Stock: ${item.quantity}`}
+                                    </option>
+                                  ))}
+                              </select>
+                            )}
+
+                          </td>
+                          {[
+                            { field: "manufacturer", type: "text", placeholder: "Manufacturer" },
+                            { field: "ndc", type: "text", placeholder: "Enter NDC" },
+                            { field: "quantity", type: "number", placeholder: "Qty" },
+                            { field: "package_size", type: "number", placeholder: "Size" },
+                            { field: "package_unit", type: "text", placeholder: "mL, g, tablets..." },
+                            { field: "price_per_package", type: "number", placeholder: "0.00" },
+                            { field: "total_price", type: "number", placeholder: "0.00" },
+                          ].map(({ field, type, placeholder }) => (
+                            <td key={field}>
+                              <input
+                                type={type}
+                                min={type === "number" ? "0" : undefined}
+                                step={
+                                  field === "quantity"
+                                    ? "1"
+                                    : type === "number"
+                                      ? "any"
+                                      : undefined
+                                }
+                                placeholder={placeholder}
+                                value={med[field] ?? ""}
+                                onChange={(event) => {
+                                  const value = event.target.value;
+
+                                  setInvoiceData((previous) => ({
+                                    ...previous,
+                                    medications: previous.medications.map((item, i) =>
+                                      i === index
+                                        ? {
+                                            ...item,
+                                            [field]: value,
+                                          }
+                                        : item
+                                    ),
+                                  }));
+
+                                  if (field === "ndc") {
+                                    setInvoiceMatches([]);
+
+                                    setInvoiceManualMatches((previous) => {
+                                      const updated = { ...previous };
+                                      delete updated[index];
+                                      return updated;
+                                    });
+                                  }
+                                }}
+                                onBlur={() => {
+                                  if (field === "ndc") {
+                                    matchInvoiceMedications(invoiceData.medications ?? []);
+                                  }
+                                }}
+                              />
+                              {field === "package_size" &&
+                                (med.package_size === null ||
+                                  med.package_size === undefined ||
+                                  med.package_size === "") && (
+                                  <span className="invoice-size-warning">
+                                    ⚠ Verify package size
+                                  </span>
+                                )}
+                              {field === "package_size" &&
+                                med.quantity !== null &&
+                                med.quantity !== undefined &&
+                                med.quantity !== "" &&
+                                med.package_size !== null &&
+                                med.package_size !== undefined &&
+                                med.package_size !== "" &&
+                                Number.isInteger(Number(med.quantity)) &&
+                                Number(med.quantity) > 0 &&
+                                Number.isInteger(Number(med.package_size)) &&
+                                Number(med.package_size) > 0 && (
+                                  <div
+                                    style={{
+                                      marginTop: "6px",
+                                      fontSize: "12px",
+                                      color: "#475569",
+                                      fontWeight: 500,
+                                    }}
+                                  >
+                                    Total units:{" "}
+                                    {(
+                                      Number(med.quantity) * Number(med.package_size)
+                                    ).toLocaleString()}
+                                  </div>
+                                )}
+
+                              {field === "total_price" &&
+                                med.quantity !== null &&
+                                med.quantity !== undefined &&
+                                med.quantity !== "" &&
+                                med.price_per_package !== null &&
+                                med.price_per_package !== undefined &&
+                                med.price_per_package !== "" &&
+                                med.total_price !== null &&
+                                med.total_price !== undefined &&
+                                med.total_price !== "" &&
+                                Number.isFinite(Number(med.quantity)) &&
+                                Number.isFinite(Number(med.price_per_package)) &&
+                                Number.isFinite(Number(med.total_price)) &&
+                                Math.abs(
+                                  Math.round(Number(med.quantity) * Number(med.price_per_package) * 100) -
+                                  Math.round(Number(med.total_price) * 100)
+                                ) >= 1 && (
+                                  <span className="invoice-price-warning">
+                                    ⚠ Total doesn't match
+                                  </span>
+                                )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <p style={{ marginTop: 16, color: "#64748b" }}>
+                  Please review all extracted information carefully.
+                  No inventory changes have been made.
+                </p>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    marginTop: "20px",
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="primary-button"
+                    onClick={() => {
+                      if (
+                        !invoiceData.invoice_date ||
+                        !/^\d{4}-\d{2}-\d{2}$/.test(String(invoiceData.invoice_date))
+                      ) {
+                        alert(
+                          "A valid invoice date is required before updating inventory. Please enter or verify the invoice date."
+                        );
+                        return;
+                      }
+                      if (!String(invoiceData.supplier ?? "").trim()) {
+                        alert(
+                          "A supplier name is required before updating inventory. Please enter or verify the supplier name."
+                        );
+                        return;
+                      }
+                      if (invoiceMatchLoading) {
+                        alert(
+                          "Please wait until MedStock finishes checking the invoice medications against your inventory."
+                        );
+                        return;
+                      }
+
+                      if (invoiceMatchError || invoiceMatches.length !== invoiceData.medications.length) {
+                        alert(
+                          "Inventory matching is incomplete or failed. Please recheck the invoice medications before confirming."
+                        );
+                        return;
+                      }
+                      if (!invoiceData.medications?.length) {
+                        alert(
+                          "This invoice does not contain any medications. Please upload an invoice with at least one medication."
+                        );
+                        return;
+                      }
+                      const missingName = invoiceData.medications.find(
+                        (med) => !String(med.name ?? "").trim()
+                      );
+
+                      if (missingName) {
+                        alert(
+                          "Every medication must have a name before confirming the invoice. Please review any missing medication names."
+                        );
+                        return;
+                      }
+
+                      const unresolvedMedication = invoiceData.medications.find((med, index) => {
+                      const match = invoiceMatches[index];
+                      const manualSelection = invoiceManualMatches[index];
+
+                      if (!match) {
+                        return true;
+                      }
+
+                      if (match.match_status === "matched") {
+                        return !match.inventory_match?.id;
+                      }
+
+                      if (manualSelection === "new") {
+                        return match.match_status !== "not_found";
+                      }
+
+                      if (manualSelection) {
+                        return !match.candidates?.some(
+                          (candidate) => String(candidate.id) === String(manualSelection)
+                        );
+                      }
+
+                      return true;
+                    });
+
+                    if (unresolvedMedication) {
+                      alert(
+                        "Every invoice medication must have a resolved inventory action. Please review unmatched medications and select an existing inventory record or choose to create a new one."
+                      );
+                      return;
+                    }
+                      const invalidNdc = invoiceData.medications.find((med) => {
+                        const normalizedNdc = String(med.ndc ?? "").replace(/\D/g, "");
+
+                        return !/^\d{11}$/.test(normalizedNdc);
+                      });
+
+                      if (invalidNdc) {
+                        alert(
+                          "Every medication must have a valid 11-digit NDC before confirming the invoice. Please review any missing or invalid NDCs."
+                        );
+                        return;
+                      }
+                      const invalidMedication = (invoiceData.medications ?? []).find((med) => {
+                        const quantity = Number(med.quantity);
+                        const packageSize = Number(med.package_size);
+
+                        return (
+                          med.quantity === null ||
+                          med.quantity === undefined ||
+                          String(med.quantity).trim() === "" ||
+                          !Number.isSafeInteger(quantity) ||
+                          quantity <= 0 ||
+                          med.package_size === null ||
+                          med.package_size === undefined ||
+                          String(med.package_size).trim() === "" ||
+                          !Number.isSafeInteger(packageSize) ||
+                          packageSize <= 0 ||
+                          !Number.isSafeInteger(quantity * packageSize)
+                        );
+                      });
+
+                      if (invalidMedication) {
+                        alert(
+                          "Please enter a valid quantity and package size for every medication. Both must be positive whole numbers."
+                        );
+                        return;
+                      }
+
+                      alert(
+                        "Invoice quantities are valid. Inventory confirmation is not enabled yet."
+                      );
+                    }}
+                  >
+                    Confirm Invoice & Update Inventory
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
         )}
         {activePage === "history" && (
           <section className="inventory-panel">

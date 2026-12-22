@@ -1,3 +1,4 @@
+import re
 import secrets
 import hashlib
 from datetime import datetime, timedelta, timezone
@@ -12,16 +13,27 @@ from typing import Optional
 
 import jwt
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+import pymupdf
+import json
+from openai import OpenAI
+from fastapi import Depends, FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, OAuth2PasswordRequestForm
 from pwdlib import PasswordHash
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 
 load_dotenv()
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+openai_client = (
+    OpenAI(api_key=OPENAI_API_KEY)
+    if OPENAI_API_KEY
+    else None
+)
 
 DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
 DB_PORT = os.getenv("DB_PORT", "3306")
@@ -106,8 +118,61 @@ class ResetPasswordRequest(BaseModel):
     new_password: str = Field(min_length=12, max_length=128)
 
 
+class InvoiceMedication(BaseModel):
+    name: str = Field(min_length=1)
+    manufacturer: str | None = Field(default=None, max_length=100)
+    ndc: str | None = None
+
+    quantity: int | None = Field(default=None, ge=0)
+    package_size: Decimal | None = Field(default=None, gt=0)
+    package_unit: str | None = None
+
+    price_per_package: Decimal | None = Field(default=None, ge=0)
+    total_price: Decimal | None = Field(default=None, ge=0)
+
+    @field_validator(
+        "package_size",
+        "price_per_package",
+        "total_price",
+        mode="before"
+    )
+    @classmethod
+    def clean_invoice_decimal(cls, value):
+        if value is None:
+            return None
+
+        if isinstance(value, str):
+            value = value.strip()
+
+            if not value or value.lower() in ("null", "n/a", "unknown"):
+                return None
+
+            value = value.replace("$", "").replace(",", "").strip()
+
+            # Package sizes may include units, such as "60 TAB"
+            match = re.fullmatch(
+                r"(\d+(?:\.\d+)?)\s*[a-zA-Z]*",
+                value
+            )
+
+            if match:
+                return match.group(1)
+
+            return None
+
+        return value
+
+
+class InvoiceExtraction(BaseModel):
+    supplier: str | None = None
+    invoice_number: str | None = None
+    invoice_date: date | None = None
+    document_type: str | None = None
+    medications: list[InvoiceMedication]
+
 class MedicationCreate(BaseModel):
     name: str = Field(min_length=1, max_length=150)
+    manufacturer: str | None = Field(default=None, max_length=100)
     strength: str = Field(min_length=1, max_length=50)
     dosage_form: str = Field(min_length=1, max_length=50)
     ndc: str | None = Field(default=None, max_length=20)
@@ -587,9 +652,11 @@ def health_check():
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         return {"status": "healthy", "database": "connected"}
-    except SQLAlchemyError:
+    except SQLAlchemyError as e:
+        print("DATABASE CONNECTION ERROR:", repr(e), flush=True)
         raise HTTPException(
-            status_code=503, detail="Database connection failed"
+            status_code=503,
+            detail="Database connection failed"
         )
 
 
@@ -633,13 +700,13 @@ def create_medication(
                 text("""
                     INSERT INTO medications
                     (
-                        pharmacy_id, name, strength, dosage_form, ndc,
+                        pharmacy_id, name, manufacturer, strength, dosage_form, ndc,
                         quantity, reorder_level, unit_price,
                         expiration_date, supplier, package_size, package_price
                     )
                     VALUES
                     (
-                        :pharmacy_id, :name, :strength, :dosage_form, :ndc,
+                        :pharmacy_id, :name, :manufacturer, :strength, :dosage_form, :ndc,
                         :quantity, :reorder_level, :unit_price,
                         :expiration_date, :supplier, :package_size, :package_price
                     )
@@ -686,6 +753,7 @@ def update_medication(
                 text("""
                     UPDATE medications
                     SET name = :name,
+                        manufacturer = :manufacturer,
                         strength = :strength,
                         dosage_form = :dosage_form,
                         ndc = :ndc,
@@ -903,4 +971,361 @@ def get_stock_movements(current_user=Depends(get_current_user)):
         raise HTTPException(
             status_code=500,
             detail="Could not retrieve stock movement history",
+        )
+
+def extract_invoice_data(invoice_text: str):
+    if openai_client is None:
+        raise HTTPException(
+            status_code=503,
+            detail="AI invoice processing is not configured."
+        )
+
+    if not invoice_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="No readable text was found in the invoice."
+        )
+
+    response = openai_client.responses.create(
+        model="gpt-4.1-mini",
+        text={
+            "format": {
+                "type": "json_object"
+            }
+        },
+        instructions="""
+        You are extracting medication purchase information from
+        pharmacy wholesaler invoices and order confirmations.
+
+        Documents may come from ANY wholesaler. Each document
+        may have different column names, layouts, and formatting.
+
+        The input contains reading-order text and positioned text
+        blocks with PDF coordinates.
+
+        Identify the document's actual table structure before
+        extracting medication information.
+
+        Return only valid JSON with this structure:
+
+        {
+            "supplier": null,
+            "invoice_number": null,
+            "invoice_date": null,
+            "document_type": null,
+            "medications": [
+                {
+                    "name": "",
+                    "ndc": null,
+                    "quantity": null,
+                    "package_size": null,
+                    "package_unit": null,
+                    "price_per_package": null,
+                    "total_price": null
+                }
+            ]
+        }
+
+        EXTRACTION RULES:
+
+        INVOICE DATE EXTRACTION:
+        - Extract the invoice date when it appears on the document.
+        - Return invoice_date in YYYY-MM-DD format.
+        - Look for labels such as "Invoice Date", "Date", or "Billing Date".
+        - Do not confuse the invoice date with the due date, ship date,
+        delivery date, or order date.
+        - If the invoice date is missing or cannot be determined reliably,
+        return null.
+        - Do not guess or use today's date.
+
+        1. DOCUMENT LAYOUT
+        - Identify the table headers for each document.
+        - Use header labels and coordinates to identify columns.
+        - Column positions vary between wholesalers.
+        - Do not assume a fixed column order.
+        - Use both reading-order text and positioned text blocks.
+        - Associate every extracted value with its correct row.
+        - Ignore repeated page headers and footers.
+        - Do not duplicate medications across pages.
+
+        2. MEDICATIONS
+        - Extract every medication line item.
+        - Preserve medication names, strengths, and dosage forms.
+        - Include package descriptions when useful.
+        - Do not confuse item numbers with medication names.
+
+        - Extract the manufacturer for each medication when explicitly
+          identified in the invoice.
+        - Manufacturer may appear in a separate column or within
+          the medication description.
+        - Do not confuse the manufacturer with the wholesaler,
+          supplier, or distributor.
+        - Do not guess the manufacturer from the medication name or NDC.
+        - If the manufacturer is missing or unclear, use null.
+        - Return the manufacturer in the "manufacturer" field
+          for each medication line item.
+
+        3. NDC
+        - Extract NDC only when explicitly present.
+        - Identify the NDC column using its header.
+        - Never substitute UPC, CIN, SKU, or item numbers.
+        - Do not infer NDC from medication names.
+        - Normalize unhyphenated 11-digit NDCs to 5-4-2:
+          XXXXX-XXXX-XX
+        - Preserve leading zeros.
+        - If a printed NDC uses another segment format,
+          normalize only when its segments can be mapped
+          unambiguously to the standard 11-digit format.
+        - If an NDC is split across lines, reconstruct it
+          using only text belonging to that NDC field.
+        - Never combine NDC and UPC values.
+        - If no reliable NDC is present, return null.
+
+        4. QUANTITY
+        - Quantity means the number of packages shipped.
+        - Prefer the column explicitly labeled SHIPPED.
+        - If only a Quantity column exists on an invoice,
+          use that quantity.
+        - Do not use ordered quantity when a shipped quantity
+          is explicitly available.
+        - Do not confuse quantity with package size,
+          backorder quantity, or product identifiers.
+        - If the shipped quantity cannot be determined,
+          return null.
+
+        5. PACKAGE SIZE
+        - Extract the numeric quantity contained in ONE package.
+        - The package size is often included in the medication description.
+        - Examples:
+        "LEVETIRACETAM 500MG ER TAB 60" -> package_size: 60, package_unit: "TAB"
+        "CELECOXIB 200MG CAP 500" -> package_size: 500, package_unit: "CAP"
+        "NYSTATIN TOP POWDER 30GM" -> package_size: 30, package_unit: "GM"
+        "CEFDINIR SUSP 60ML" -> package_size: 60, package_unit: "ML"
+        - Do not confuse medication strength with package size.
+        - Do not confuse the number of packages shipped with package size.
+        - Return package_size as a JSON number without units.
+        - Return package_unit as a separate string.
+        - If package size is unclear, return null.
+
+        6. PRICING
+        - price_per_package is the unit price for one package.
+        - total_price is the extended amount for the line.
+        - Identify the correct pricing columns by their headers.
+        - Preserve values printed on the document.
+        - Do not silently change totals when they differ
+          from quantity multiplied by unit price.
+        - Do not invent missing prices.
+
+        7. DOCUMENT INFORMATION
+        - Extract the supplier name.
+        - Identify the document type.
+        - Extract invoice_number only when an actual invoice
+          number is present.
+        - Do not substitute an order or confirmation number.
+
+        8. ACCURACY
+        - Never invent missing information.
+        - Never combine values from neighboring rows.
+        - Use null for uncertain values.
+        - Return only valid JSON.
+        """,
+        input=f"Extract the invoice information and return valid JSON.\n\n{invoice_text}",
+    )
+
+    try:
+        extracted_data = json.loads(response.output_text)
+
+        validated_data = InvoiceExtraction.model_validate(
+            extracted_data
+        )
+
+        return validated_data.model_dump(mode="json")
+
+    except json.JSONDecodeError as e:
+        print("AI JSON PARSING ERROR:", str(e))
+        raise HTTPException(
+            status_code=502,
+            detail="AI returned malformed JSON."
+        )
+
+    except ValidationError as e:
+        print(
+            "AI VALIDATION ERROR:",
+            json.dumps(e.errors(include_input=False), indent=2),
+            flush=True
+        )   
+        raise HTTPException(
+            status_code=502,
+            detail="AI returned data that does not match the invoice schema."
+        )
+
+    except TypeError as e:
+        print("AI RESPONSE TYPE ERROR:", type(e).__name__)
+        raise HTTPException(
+            status_code=502,
+            detail="AI returned an unexpected response type."
+        )
+
+@app.post("/invoices/upload")
+async def upload_invoice(
+    file: UploadFile = File(...),
+    current_user=Depends(require_write_access),
+):
+    allowed_types = [
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+    ]
+
+    if file.content_type not in allowed_types:
+        raise HTTPException(
+            status_code=400,
+            detail="Only PDF, PNG, JPG, and JPEG files are supported."
+        )
+
+    max_size = 10 * 1024 * 1024
+
+    contents = await file.read(max_size + 1)
+
+    if len(contents) > max_size:
+        raise HTTPException(
+            status_code=400,
+            detail="Invoice must be 10 MB or smaller."
+        )
+    
+    extracted_text = ""
+
+    if file.content_type == "application/pdf":
+        try:
+            with pymupdf.open(stream=contents, filetype="pdf") as pdf:
+                pages_text = []
+
+                for page_number, page in enumerate(pdf, start=1):
+                    page_text = page.get_text(
+                        "text",
+                        sort=True
+                    )
+
+                    page_layout = page.get_text(
+                        "blocks",
+                        sort=True
+                    )
+
+                    blocks = []
+
+                    for block in page_layout:
+                        if len(block) < 5:
+                            continue
+
+                        x0, y0, x1, y1, text = block[:5]
+
+                        if not isinstance(text, str):
+                            continue
+
+                        blocks.append(
+                            f"[x={x0:.1f}, y={y0:.1f}, "
+                            f"right={x1:.1f}]\n{text.strip()}"
+                        )
+
+                    pages_text.append(
+                        f"PAGE {page_number}\n\n"
+                        f"READING ORDER:\n{page_text}\n\n"
+                        f"POSITIONED TEXT BLOCKS:\n"
+                        + "\n\n".join(blocks)
+                    )
+
+                extracted_text = "\n\n".join(pages_text)
+
+        except Exception:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not read PDF. Please upload a valid PDF file."
+            )
+
+        if not extracted_text.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="No readable text found. Scanned invoices and images are not supported yet."
+            )
+
+        extracted_data = extract_invoice_data(extracted_text)
+
+        return {
+            "message": "Invoice processed. Please review the extracted information.",
+            "filename": file.filename,
+            "size": len(contents),
+            "extracted_data": extracted_data,
+        }
+    
+class InvoiceMatchRequest(BaseModel):
+    medications: list[InvoiceMedication]
+
+
+@app.post("/invoices/match")
+def match_invoice_medications(
+    request: InvoiceMatchRequest,
+    current_user=Depends(get_current_user),
+):
+    pharmacy_id = current_user["pharmacy_id"]
+
+    try:
+        with engine.connect() as connection:
+            inventory = connection.execute(
+                text("""
+                    SELECT id, name, manufacturer, ndc, quantity, package_size
+                    FROM medications
+                    WHERE pharmacy_id = :pharmacy_id
+                """),
+                {"pharmacy_id": pharmacy_id},
+            ).mappings().all()
+
+        inventory_by_ndc = {}
+
+        for item in inventory:
+            if item["ndc"]:
+                normalized = re.sub(r"\D", "", item["ndc"])
+
+                if len(normalized) == 11:
+                    inventory_by_ndc.setdefault(
+                        normalized, []
+                    ).append(dict(item))
+
+        results = []
+
+        for medication in request.medications:
+            normalized_ndc = (
+                re.sub(r"\D", "", medication.ndc)
+                if medication.ndc
+                else None
+            )
+
+            matches = (
+                inventory_by_ndc.get(normalized_ndc, [])
+                if normalized_ndc
+                else []
+            )
+
+            results.append({
+                "invoice_medication": medication.model_dump(mode="json"),
+                "match_status": (
+                    "matched" if len(matches) == 1
+                    else "multiple_matches" if matches
+                    else "not_found"
+                ),
+                "inventory_match": (
+                    medication_dict(matches[0])
+                    if len(matches) == 1
+                    else None
+                ),
+                "candidates": [
+                    medication_dict(item) for item in matches
+                ],
+            })
+
+        return {"matches": results}
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not match invoice medications to inventory.",
         )

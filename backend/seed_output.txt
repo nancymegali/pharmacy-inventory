@@ -1,0 +1,777 @@
+Starting MedStock demo inventory setup...
+
+Searching FDA for Lisinopril...
+Added: Lisinopril 40 mg | NDC: 31722-0180-01 | Package: 100
+Added: Lisinopril 10 mg | NDC: 65862-0039-01 | Package: 100
+Added: Lisinopril 20 mg | NDC: 31722-0178-10 | Package: 1000
+Searching FDA for Amlodipine...
+Added: Amlodipine Besylate 10 mg | NDC: 69097-0838-05 | Package: 90
+Added: Amlodipine Besylate 5 mg | NDC: 68382-0122-01 | Package: 100
+Searching FDA for Losartan...
+Added: Losartan Potassium 50 mg | NDC: 68382-0136-01 | Package: 100
+Added: Losartan Potassium 100 mg | NDC: 68382-0137-10 | Package: 1000
+Added: Losartan Potassium 25 mg | NDC: 68382-0135-06 | Package: 30
+Searching FDA for Metoprolol Tartrate...
+Added: Metoprolol Tartrate 25 mg | NDC: 65862-0062-01 | Package: 100
+Added: Metoprolol Tartrate 50 mg | NDC: 57237-0101-01 | Package: 100
+Searching FDA for Hydrochlorothiazide...
+Added: Hydrochlorothiazide 12.5 mg | NDC: 29300-0485-10 | Package: 1000
+Searching FDA for Valsartan...
+Added: Valsartan 80 mg | NDC: 65862-0571-99 | Package: 1000
+Searching FDA for Carvedilol...
+Added: Carvedilol 25 mg | NDC: 68462-0165-10 | Package: 1000
+Searching FDA for Atenolol...
+Added: Atenolol 100 mg | NDC: 29300-0412-01 | Package: 100
+Searching FDA for Atorvastatin...
+Added: Atorvastatin Calcium 10 mg | NDC: 69097-0944-05 | Package: 90
+Added: Atorvastatin Calcium 20 mg | NDC: 31722-0425-10 | Package: 1000
+Added: Atorvastatin Calcium 80 mg | NDC: 50228-0454-90 | Package: 90
+Searching FDA for Rosuvastatin...
+Added: Rosuvastatin Calcium 20 mg | NDC: 57237-0170-90 | Package: 90
+Added: Rosuvastatin Calcium 5 mg | NDC: 13668-0179-05 | Package: 500
+Added: Rosuvastatin Calcium 10 mg | NDC: 68462-0262-10 | Package: 1000
+Searching FDA for Simvastatin...
+Added: Simvastatin 20 mg | NDC: 31722-0512-90 | Package: 90
+Searching FDA for Pravastatin...
+Added: Pravastatin Sodium 20 mg | NDC: 60505-0169-07 | Package: 1000
+Searching FDA for Metformin...
+Added: Metformin 500 mg | NDC: 70010-0491-01 | Package: 100
+Added: Metformin Hydrochloride 1000 mg | NDC: 70010-0065-09 | Package: 90
+Searching FDA for Glipizide...
+Added: Glipizide 10 mg | NDC: 64980-0697-50 | Package: 500
+Searching FDA for Glimepiride...
+Added: Glimepiride 1 mg | NDC: 55111-0320-05 | Package: 500
+Searching FDA for Jardiance...
+
+--- DEBUG: Jardiance ---
+Name: Jardiance
+Labeler: Boehringer Ingelheim Pharmaceuticals, Inc.
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 1 BOTTLE in 1 CARTON (0597-0153-07)  / 7 TABLET, FILM COATED in 1 BOTTLE
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (0597-0153-30)
+Package: 30 BLISTER PACK in 1 CARTON (0597-0153-37)  / 1 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (0597-0153-90)
+
+Name: Jardiance
+Labeler: Aphena Pharma Solutions - Tennessee, LLC
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 9000 TABLET, FILM COATED in 1 BOTTLE (71610-900-09)
+Package: 4500 TABLET, FILM COATED in 1 BOTTLE (71610-900-97)
+
+Name: Jardiance
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 720 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-0411-8)
+
+Name: Jardiance
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 990 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-0412-8)
+
+Name: Jardiance
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-4384-0)
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (50090-4384-1)
+
+Name: JARDIANCE
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-4492-0)
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (50090-4492-1)
+
+Name: Jardiance
+Labeler: Redpharm Drug
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (67296-2324-3)
+
+Name: JARDIANCE
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-6452-0)
+
+Name: JARDIANCE
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-6457-0)
+
+Name: Jardiance
+Labeler: Aphena Pharma Solutions - Tennessee, LLC
+Ingredients: [{'name': 'EMPAGLIFLOZIN', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 9000 TABLET, FILM COATED in 1 BOTTLE (71610-177-09)
+Package: 15 TABLET, FILM COATED in 1 BOTTLE (71610-177-15)
+Package: 1800 TABLET, FILM COATED in 1 BOTTLE (71610-177-42)
+Package: 45 TABLET, FILM COATED in 1 BOTTLE (71610-177-45)
+Package: 1080 TABLET, FILM COATED in 1 BOTTLE (71610-177-81)
+Package: 5040 TABLET, FILM COATED in 1 BOTTLE (71610-177-99)
+
+Added: Jardiance 10 mg | NDC: 00597-0152-30 | Package: 30
+Searching FDA for Farxiga...
+
+--- DEBUG: Farxiga ---
+Name: FARXIGA
+Labeler: REMEDYREPACK INC.
+Ingredients: [{'name': 'DAPAGLIFLOZIN PROPANEDIOL', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 50 POUCH in 1 BOX (70518-4614-0)  / 1 TABLET, FILM COATED in 1 POUCH (70518-4614-1)
+
+Name: FARXIGA
+Labeler: AstraZeneca Pharmaceuticals LP
+Ingredients: [{'name': 'DAPAGLIFLOZIN PROPANEDIOL', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (0310-6205-30)
+Package: 90 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (0310-6205-90)
+Package: 1 BLISTER PACK in 1 CARTON (0310-6205-95)  / 7 TABLET, FILM COATED in 1 BLISTER PACK
+
+Name: FARXIGA
+Labeler: AstraZeneca Pharmaceuticals LP
+Ingredients: [{'name': 'DAPAGLIFLOZIN PROPANEDIOL', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (0310-6210-30)
+Package: 3 BLISTER PACK in 1 CARTON (0310-6210-39)  / 10 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 90 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (0310-6210-90)
+Package: 1 BLISTER PACK in 1 CARTON (0310-6210-95)  / 7 TABLET, FILM COATED in 1 BLISTER PACK
+
+Name: FARXIGA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'DAPAGLIFLOZIN PROPANEDIOL', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (50090-3481-0)
+
+Name: FARXIGA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'DAPAGLIFLOZIN PROPANEDIOL', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (50090-3482-0)
+
+Added: Farxiga 5 mg | NDC: 00310-6205-30 | Package: 30
+Searching FDA for Januvia...
+
+--- DEBUG: Januvia ---
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '100 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-4084-0)
+
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '50 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-4086-0)
+
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-4087-0)
+
+Name: JANUVIA
+Labeler: Merck Sharp & Dohme LLC
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '100 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 DOSE PACK (0006-0277-02)
+Package: 2 BLISTER PACK in 1 CARTON (0006-0277-14)  / 7 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 100 BLISTER PACK in 1 CARTON (0006-0277-28)  / 1 TABLET, FILM COATED in 1 BLISTER PACK (0006-0277-01)
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (0006-0277-31)
+Package: 30 TABLET, FILM COATED in 1 DOSE PACK (0006-0277-33)
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (0006-0277-54)
+Package: 1000 TABLET, FILM COATED in 1 BOTTLE (0006-0277-82)
+
+Name: JANUVIA
+Labeler: Merck Sharp & Dohme LLC
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 100 BLISTER PACK in 1 CARTON (0006-0221-28)  / 1 TABLET, FILM COATED in 1 BLISTER PACK (0006-0221-01)
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (0006-0221-31)
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (0006-0221-54)
+
+Name: JANUVIA
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '50 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 2340 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-5040-8)
+
+Name: JANUVIA
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '100 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 1350 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-5042-8)
+
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '50 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (50090-3472-0)
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-3472-1)
+
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '100 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (50090-1036-0)
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-1036-2)
+
+Name: JANUVIA
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'SITAGLIPTIN PHOSPHATE', 'strength': '25 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 90 TABLET, FILM COATED in 1 BOTTLE (50090-3527-0)
+Package: 30 TABLET, FILM COATED in 1 BOTTLE (50090-3527-1)
+
+Added: Januvia 25 mg | NDC: 00006-0221-31 | Package: 30
+Searching FDA for Amoxicillin...
+Added: Amoxicillin 500 mg | NDC: 00093-3109-05 | Package: 500
+Searching FDA for Azithromycin...
+Added: Azithromycin 500 mg | NDC: 00781-8090-31 | Package: 30
+Searching FDA for Cephalexin...
+Added: Cephalexin 500 mg | NDC: 65862-0019-01 | Package: 100
+Searching FDA for Doxycycline...
+Added: Doxycycline 100 mg | NDC: 68382-0707-06 | Package: 30
+Searching FDA for Ciprofloxacin...
+Added: Ciprofloxacin 500 mg | NDC: 00143-9928-01 | Package: 100
+Searching FDA for Clindamycin...
+Added: Clindamycin Hydrochloride 300 mg | NDC: 68462-0144-01 | Package: 100
+Searching FDA for Sertraline...
+Added: Sertraline Hydrochloride 100 mg | NDC: 70010-0205-10 | Package: 1000
+Added: Sertraline Hydrochloride 25 mg | NDC: 84386-0097-90 | Package: 90
+Added: Sertraline Hydrochloride 50 mg | NDC: 84386-0098-30 | Package: 30
+Searching FDA for Escitalopram...
+Added: Escitalopram Oxalate 10 mg | NDC: 53746-0020-05 | Package: 500
+Added: Escitalopram Oxalate 20 mg | NDC: 69097-0849-07 | Package: 100
+Searching FDA for Fluoxetine...
+Added: Fluoxetine Hydrochloride 20 mg | NDC: 68180-0999-01 | Package: 100
+Searching FDA for Bupropion...
+Added: Bupropion 150 mg | NDC: 68382-0353-10 | Package: 1000
+Searching FDA for Duloxetine...
+Added: Duloxetine 60 mg | NDC: 59651-0282-30 | Package: 30
+Searching FDA for Trazodone...
+Added: Trazodone Hydrochloride 150 mg | NDC: 70771-1130-01 | Package: 100
+Searching FDA for Gabapentin...
+Added: Gabapentin 100 mg | NDC: 16571-0867-50 | Package: 500
+Added: Gabapentin 300 mg | NDC: 65162-0102-10 | Package: 100
+Added: Gabapentin 600 mg | NDC: 50228-0177-05 | Package: 500
+Searching FDA for Pregabalin...
+Added: Pregabalin Capsules, Cv 150 mg | NDC: 69097-0682-05 | Package: 90
+Searching FDA for Levothyroxine...
+Added: Levothyroxine Sodium 112 mcg | NDC: 31722-0289-90 | Package: 90
+Added: Levothyroxine Sodium 25 mcg | NDC: 31722-0284-30 | Package: 30
+Added: Levothyroxine Sodium 100 mcg | NDC: 16729-0451-17 | Package: 1000
+Added: Levothyroxine Sodium 50 mcg | NDC: 31722-0285-10 | Package: 1000
+Searching FDA for Omeprazole...
+Added: Omeprazole 20 mg | NDC: 68382-0412-06 | Package: 30
+Searching FDA for Pantoprazole...
+Added: Pantoprazole Sodium 20 mg | NDC: 70010-0190-09 | Package: 90
+Searching FDA for Famotidine...
+Added: Famotidine 40 mg | NDC: 31722-0018-01 | Package: 100
+Searching FDA for Montelukast...
+Added: Montelukast 10 mg | NDC: 33342-0102-15 | Package: 500
+Searching FDA for Cetirizine...
+
+--- DEBUG: Cetirizine ---
+Name: GoodMeds Cetirizine 10mg
+Labeler: Cabinet Health P.B.C.
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 500 TABLET in 1 BOTTLE (82725-4203-2)
+
+Name: Cetirizine HCl
+Labeler: PUBLIX SUPER MARKETS INC
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: CAPSULE
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (56062-495-86)  / 25 CAPSULE in 1 BOTTLE, PLASTIC
+
+Name: Cetirizine Hydrochloride
+Labeler: Amneal Pharmaceuticals LLC
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '5 mg/1'}]
+Dosage form: TABLET
+Package: 1 BOTTLE in 1 CARTON (65162-045-03)  / 30 TABLET in 1 BOTTLE
+Package: 500 TABLET in 1 BOTTLE (65162-045-50)
+
+Name: Cetirizine Hydrochloride
+Labeler: Amneal Pharmaceuticals LLC
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 1 BOTTLE in 1 CARTON (65162-046-03)  / 30 TABLET in 1 BOTTLE
+Package: 500 TABLET in 1 BOTTLE (65162-046-50)
+
+Name: Allergy Relief
+Labeler: HARRIS TEETER
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, COATED
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (72036-194-01)  / 14 TABLET, COATED in 1 BOTTLE, PLASTIC
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (72036-194-02)  / 30 TABLET, COATED in 1 BOTTLE, PLASTIC
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (72036-194-07)  / 90 TABLET, COATED in 1 BOTTLE, PLASTIC
+
+Name: childrens allergy relief
+Labeler: Walgreen Company
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '5 mg/5mL'}]
+Dosage form: SOLUTION
+Package: 1 BOTTLE in 1 CARTON (0363-3393-26)  / 120 mL in 1 BOTTLE
+Package: 1 BOTTLE in 1 CARTON (0363-3393-34)  / 240 mL in 1 BOTTLE
+
+Name: Allergy Relief
+Labeler: CHAIN DRUG MARKETING ASSOCIATION, INC.
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, COATED
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (83324-091-14)  / 14 TABLET, COATED in 1 BOTTLE, PLASTIC
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (83324-091-30)  / 30 TABLET, COATED in 1 BOTTLE, PLASTIC
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (83324-091-90)  / 90 TABLET, COATED in 1 BOTTLE, PLASTIC
+
+Name: Allergy Relief
+Labeler: Allegiant Health
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 150 TABLET in 1 BOTTLE (69168-396-02)
+Package: 250 TABLET in 1 BOTTLE (69168-396-03)
+Package: 500 TABLET in 1 BOTTLE (69168-396-05)
+Package: 1 BLISTER PACK in 1 CARTON (69168-396-09)  / 10 TABLET in 1 BLISTER PACK
+Package: 300 TABLET in 1 BOTTLE (69168-396-17)
+Package: 1 BOTTLE in 1 CARTON (69168-396-30)  / 30 TABLET in 1 BOTTLE
+Package: 45 TABLET in 1 BOTTLE (69168-396-43)
+Package: 60 TABLET in 1 BOTTLE (69168-396-60)
+
+Name: ValuMeds All Day Allergy Cetirizine Hydrochloride
+Labeler: Cabinet Health P.B.C.
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 300 TABLET in 1 BOTTLE (82725-1103-1)
+Package: 500 TABLET in 1 BOTTLE (82725-1103-2)
+Package: 100 TABLET in 1 BOTTLE (82725-1103-3)
+
+Name: Hives Relief
+Labeler: CVS Pharmacy
+Ingredients: [{'name': 'CETIRIZINE HYDROCHLORIDE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 1 BOTTLE, PLASTIC in 1 CARTON (51316-951-13)  / 30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC
+
+Added: Cetirizine Hcl 10 mg | NDC: 72657-0129-30 | Package: 30
+Searching FDA for Loratadine...
+
+--- DEBUG: Loratadine ---
+Name: Loratadine
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 30 TABLET in 1 BOTTLE (50090-8159-0)
+
+Name: Allergy Tamer
+Labeler: Little Pharma, Inc.
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 400 TABLET in 1 BOTTLE (72559-503-75)
+
+Name: Loratadine
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'LORATADINE', 'strength': '5 mg/5mL'}]
+Dosage form: SOLUTION
+Package: 120 mL in 1 CARTON (50090-1454-0)
+
+Name: Loratadine Allergy Relief
+Labeler: Bryant Ranch Prepack
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 20 TABLET in 1 BOTTLE (71335-0100-1)
+Package: 30 TABLET in 1 BOTTLE (71335-0100-2)
+Package: 60 TABLET in 1 BOTTLE (71335-0100-3)
+Package: 14 TABLET in 1 BOTTLE (71335-0100-4)
+Package: 10 TABLET in 1 BOTTLE (71335-0100-5)
+Package: 90 TABLET in 1 BOTTLE (71335-0100-6)
+Package: 28 TABLET in 1 BOTTLE (71335-0100-7)
+Package: 15 TABLET in 1 BOTTLE (71335-0100-8)
+Package: 100 TABLET in 1 BOTTLE (71335-0100-9)
+
+Name: Loratadine
+Labeler: Bryant Ranch Prepack
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 20 TABLET in 1 BOTTLE (71335-2529-1)
+Package: 30 TABLET in 1 BOTTLE (71335-2529-2)
+Package: 60 TABLET in 1 BOTTLE (71335-2529-3)
+Package: 14 TABLET in 1 BOTTLE (71335-2529-4)
+Package: 10 TABLET in 1 BOTTLE (71335-2529-5)
+Package: 90 TABLET in 1 BOTTLE (71335-2529-6)
+Package: 28 TABLET in 1 BOTTLE (71335-2529-7)
+Package: 15 TABLET in 1 BOTTLE (71335-2529-8)
+Package: 100 TABLET in 1 BOTTLE (71335-2529-9)
+
+Name: Loratadine
+Labeler: KROGER COMPANY
+Ingredients: [{'name': 'LORATADINE', 'strength': '5 mg/1'}]
+Dosage form: TABLET, CHEWABLE
+Package: 3 BLISTER PACK in 1 CARTON (30142-565-30)  / 10 TABLET, CHEWABLE in 1 BLISTER PACK
+
+Name: Basic Care Allergy Relief
+Labeler: Amazon.com Services LLC
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, ORALLY DISINTEGRATING
+Package: 30 BLISTER PACK in 1 CARTON (72288-200-65)  / 1 TABLET, ORALLY DISINTEGRATING in 1 BLISTER PACK
+
+Name: Claritin Chewable Cool Mint Flavor
+Labeler: Bayer HealthCare LLC.
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, CHEWABLE
+Package: 3 BLISTER PACK in 1 CARTON (11523-4364-1)  / 8 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 1 BLISTER PACK in 1 CARTON (11523-4364-2)  / 2 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 1 BLISTER PACK in 1 CARTON (11523-4364-3)  / 4 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 7 BLISTER PACK in 1 CARTON (11523-4364-4)  / 8 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 8 BLISTER PACK in 1 CARTON (11523-4364-5)  / 8 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 1 BLISTER PACK in 1 CARTON (11523-4364-6)  / 8 TABLET, CHEWABLE in 1 BLISTER PACK
+Package: 1 BLISTER PACK in 1 POUCH (11523-4364-7)  / 2 TABLET, CHEWABLE in 1 BLISTER PACK
+
+Name: ValuMeds Allergy Relief
+Labeler: Cabinet Health P.B.C.
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET
+Package: 365 TABLET in 1 BOTTLE (82725-1042-1)
+
+Name: Handy Solutions 24 Hour Allergy
+Labeler: Navajo Manufacturing Company Inc.
+Ingredients: [{'name': 'LORATADINE', 'strength': '10 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 1 POUCH in 1 CARTON (67751-163-01)  / 6 TABLET, FILM COATED in 1 POUCH
+Package: 1 POUCH in 1 CARTON (67751-163-02)  / 2 TABLET, FILM COATED in 1 POUCH
+
+Added: Loratadine 10 mg | NDC: 69230-0323-10 | Package: 1000
+Searching FDA for Fluticasone...
+Added: Fluticasone Propionate 50 mcg/spray | NDC: 68462-0918-60 | Package: 1
+Searching FDA for Albuterol...
+Added: Albuterol 90 mcg/actuation | NDC: 69097-0021-60 | Package: 1
+Searching FDA for Prednisone...
+Added: Prednisone 5 mg | NDC: 00054-9828-25 | Package: 100
+Added: Prednisone 10 mg | NDC: 59651-0487-05 | Package: 500
+Added: Prednisone 20 mg | NDC: 00054-9818-25 | Package: 100
+Searching FDA for Meloxicam...
+Added: Meloxicam 15 mg | NDC: 65841-0051-01 | Package: 100
+Searching FDA for Ibuprofen...
+Added: Ibuprofen 400 mg | NDC: 62207-0354-47 | Package: 500
+Added: Ibuprofen 800 mg | NDC: 62207-0356-43 | Package: 100
+Added: Ibuprofen 600 mg | NDC: 69238-1102-05 | Package: 500
+Searching FDA for Ondansetron...
+Added: Ondansetron 8 mg | NDC: 68462-0106-30 | Package: 30
+Searching FDA for Hydroxyzine...
+Added: Hydroxyzine Hydrochloride 10 mg | NDC: 59651-0499-05 | Package: 500
+Searching FDA for Tamsulosin...
+Added: Tamsulosin Hydrochloride 0.4 mg | NDC: 00781-2076-92 | Package: 90
+Searching FDA for Finasteride...
+Added: Finasteride 1 mg | NDC: 16729-0089-15 | Package: 90
+Searching FDA for Clopidogrel...
+Added: Clopidogrel 75 mg | NDC: 13668-0141-90 | Package: 90
+Searching FDA for Eliquis...
+
+--- DEBUG: Eliquis ---
+Name: ELIQUIS
+Labeler: E.R. Squibb & Sons, L.L.C.
+Ingredients: [{'name': 'APIXABAN', 'strength': '.5 mg/1'}]
+Dosage form: TABLET, FOR SUSPENSION
+Package: 28 PACKET in 1 CARTON (0003-1028-12)  / 4 TABLET, FOR SUSPENSION in 1 PACKET
+Package: 28 PACKET in 1 CARTON (0003-1028-28)  / 1 TABLET, FOR SUSPENSION in 1 PACKET
+Package: 28 PACKET in 1 CARTON (0003-1028-84)  / 3 TABLET, FOR SUSPENSION in 1 PACKET
+
+Name: ELIQUIS
+Labeler: Aphena Pharma Solutions - Tennessee, LLC
+Ingredients: [{'name': 'APIXABAN', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 9000 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71610-662-09)
+Package: 3000 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71610-662-18)
+Package: 1800 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71610-662-42)
+Package: 180 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71610-662-80)
+
+Name: ELIQUIS
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'APIXABAN', 'strength': '2.5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 60 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (50090-1436-0)
+
+Name: ELIQUIS
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'APIXABAN', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 60 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (50090-1437-0)
+
+Name: ELIQUIS
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'APIXABAN', 'strength': '2.5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 10 BLISTER PACK in 1 BAG (55154-0612-0)  / 1 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 4140 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-0612-8)
+
+Name: ELIQUIS
+Labeler: Cardinal Health 107, LLC
+Ingredients: [{'name': 'APIXABAN', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 10 BLISTER PACK in 1 BAG (55154-0613-0)  / 1 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 2040 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (55154-0613-8)
+
+Name: ELIQUIS 30-Day Starter Pack
+Labeler: E.R. Squibb & Sons, L.L.C.
+Ingredients: None
+Dosage form: KIT
+Package: 1 KIT in 1 CARTON (0003-3764-74)  *  32 TABLET, COATED in 1 BLISTER PACK *  42 TABLET, COATED in 1 BLISTER PACK
+
+Name: ELIQUIS
+Labeler: E.R. Squibb & Sons, L.L.C.
+Ingredients: [{'name': 'APIXABAN', 'strength': '2.5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 60 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (0003-0893-21)
+Package: 10 BLISTER PACK in 1 CARTON (0003-0893-31)  / 10 TABLET, FILM COATED in 1 BLISTER PACK
+Package: 1 BLISTER PACK in 1 CARTON (0003-0893-91)  / 14 TABLET, FILM COATED in 1 BLISTER PACK
+
+Name: ELIQUIS
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'APIXABAN', 'strength': '2.5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 60 TABLET, FILM COATED in 1 BOTTLE (50090-6451-0)
+
+Name: ELIQUIS
+Labeler: A-S Medication Solutions
+Ingredients: [{'name': 'APIXABAN', 'strength': '5 mg/1'}]
+Dosage form: TABLET, FILM COATED
+Package: 60 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (50090-6454-0)
+
+Added: Eliquis 2.5 mg | NDC: 00003-0893-21 | Package: 60
+Searching FDA for Hydrocortisone...
+Added: Hydrocortisone 2.5% | NDC: 51672-3003-00 | Package: 1
+Searching FDA for Triamcinolone Acetonide...
+Added: Triamcinolone Acetonide 0.1% | NDC: 51672-1282-08 | Package: 1
+Searching FDA for Clotrimazole...
+Added: Clotrimazole 1% | NDC: 51672-1275-06 | Package: 1
+Searching FDA for Mupirocin...
+Added: Mupirocin 2% | NDC: 00093-1010-42 | Package: 1
+Searching FDA for Ketoconazole...
+Added: Ketoconazole 2% | NDC: 51672-1298-02 | Package: 1
+Searching FDA for Nystatin...
+Added: Nystatin 100,000 units/g | NDC: 51672-1289-02 | Package: 1
+Searching FDA for Amoxicillin for Suspension...
+
+--- DEBUG: Amoxicillin for Suspension ---
+Name: Amoxicillin
+Labeler: Proficient Rx LP
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '200 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (71205-775-00)
+
+Name: Amoxicillin
+Labeler: Hikma Pharmaceuticals USA Inc.
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '400 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (0143-9887-01)
+Package: 50 mL in 1 BOTTLE (0143-9887-50)
+Package: 75 mL in 1 BOTTLE (0143-9887-75)
+
+Name: Amoxicillin
+Labeler: REMEDYREPACK INC.
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '400 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (70518-4521-0)
+
+Name: Amoxicillin
+Labeler: Preferred Pharmaceuticals Inc.
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '200 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (68788-8852-1)
+
+Name: Amoxicillin
+Labeler: Preferred Pharmaceuticals Inc.
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '200 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (68788-7323-1)
+
+Name: Amoxicillin and Clavulanate Potassium
+Labeler: Aurobindo Pharma Limited
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '125 mg/5mL'}, {'name': 'CLAVULANATE POTASSIUM', 'strength': '31.25 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (59651-025-01)
+Package: 150 mL in 1 BOTTLE (59651-025-55)
+Package: 75 mL in 1 BOTTLE (59651-025-75)
+
+Name: AMOXICILLIN
+Labeler: Chartwell RX, LLC
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '125 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (62135-109-01)
+Package: 150 mL in 1 BOTTLE (62135-109-51)
+Package: 80 mL in 1 BOTTLE (62135-109-80)
+
+Name: Amoxicillin
+Labeler: Proficient Rx LP
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '400 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (71205-177-00)
+
+Name: Amoxicillin and Clavulanate Potassium
+Labeler: Aurobindo Pharma Limited
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '250 mg/5mL'}, {'name': 'CLAVULANATE POTASSIUM', 'strength': '62.5 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (59651-026-01)
+Package: 150 mL in 1 BOTTLE (59651-026-55)
+Package: 75 mL in 1 BOTTLE (59651-026-75)
+
+Name: Amoxicillin and Clavulanate Potassium
+Labeler: Hikma Pharmaceuticals USA Inc.
+Ingredients: [{'name': 'AMOXICILLIN', 'strength': '400 mg/5mL'}, {'name': 'CLAVULANIC ACID', 'strength': '57 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (0143-9982-01)
+Package: 50 mL in 1 BOTTLE (0143-9982-50)
+Package: 75 mL in 1 BOTTLE (0143-9982-75)
+
+Added: Amoxicillin 400 mg/5 mL | NDC: 00093-4161-78 | Package: 1
+Searching FDA for Cephalexin for Suspension...
+
+--- DEBUG: Cephalexin for Suspension ---
+Name: Cephalexin
+Labeler: Teva Pharmaceuticals USA, Inc.
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '125 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (0093-4175-73)
+Package: 200 mL in 1 BOTTLE (0093-4175-74)
+
+Name: Cephalexin
+Labeler: Teva Pharmaceuticals USA, Inc.
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '250 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (0093-4177-73)
+Package: 200 mL in 1 BOTTLE (0093-4177-74)
+
+Name: Cephalexin
+Labeler: Aurobindo Pharma Limited
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '125 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (59651-322-01)
+Package: 200 mL in 1 BOTTLE (59651-322-02)
+
+Name: Cephalexin
+Labeler: Aurobindo Pharma Limited
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '250 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (59651-323-01)
+Package: 200 mL in 1 BOTTLE (59651-323-02)
+
+Name: Cephalexin
+Labeler: Chartwell RX, LLC
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '125 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (62135-480-42)
+Package: 200 mL in 1 BOTTLE (62135-480-49)
+
+Name: Cephalexin
+Labeler: Chartwell RX, LLC
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '250 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (62135-481-42)
+Package: 200 mL in 1 BOTTLE (62135-481-49)
+
+Name: Cephalexin
+Labeler: Proficient Rx LP
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '250 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (63187-205-00)
+Package: 200 mL in 1 BOTTLE (63187-205-20)
+
+Name: Cephalexin
+Labeler: NuCare Pharmaceuticals,Inc.
+Ingredients: [{'name': 'CEPHALEXIN', 'strength': '250 mg/5mL'}]
+Dosage form: POWDER, FOR SUSPENSION
+Package: 100 mL in 1 BOTTLE (66267-982-00)
+
+Added: Cephalexin 250 mg/5 mL | NDC: 00093-4177-74 | Package: 1
+
+Total medications collected: 81
+
+--- DEMO INVENTORY PREVIEW ---
+1. Lisinopril 40 mg | NDC: 31722-0180-01 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 100 | Price: $7.83 | Supplier: SmartSource
+2. Lisinopril 10 mg | NDC: 65862-0039-01 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 100 | Price: $5.65 | Supplier: Cardinal Health
+3. Lisinopril 20 mg | NDC: 31722-0178-10 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 1000 | Price: $55.94 | Supplier: API
+4. Amlodipine Besylate 10 mg | NDC: 69097-0838-05 | Manufacturer/Labeler: Cipla USA Inc. | Package: 90 | Price: $7.12 | Supplier: SmartSource
+5. Amlodipine Besylate 5 mg | NDC: 68382-0122-01 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 100 | Price: $5.97 | Supplier: SmartSource
+6. Losartan Potassium 50 mg | NDC: 68382-0136-01 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 100 | Price: $7.64 | Supplier: Anda
+7. Losartan Potassium 100 mg | NDC: 68382-0137-10 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 1000 | Price: $52.83 | Supplier: McKesson
+8. Losartan Potassium 25 mg | NDC: 68382-0135-06 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 30 | Price: $2.19 | Supplier: Anda
+9. Metoprolol Tartrate 25 mg | NDC: 65862-0062-01 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 100 | Price: $18.25 | Supplier: API
+10. Metoprolol Tartrate 50 mg | NDC: 57237-0101-01 | Manufacturer/Labeler: Rising Pharma Holdings, Inc. | Package: 100 | Price: $16.02 | Supplier: API
+11. Hydrochlorothiazide 12.5 mg | NDC: 29300-0485-10 | Manufacturer/Labeler: Unichem Pharmaceuticals (USA), Inc. | Package: 1000 | Price: $110.51 | Supplier: API
+12. Valsartan 80 mg | NDC: 65862-0571-99 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 1000 | Price: $133.64 | Supplier: API
+13. Carvedilol 25 mg | NDC: 68462-0165-10 | Manufacturer/Labeler: Glenmark Pharmaceuticals Inc., USA | Package: 1000 | Price: $136.32 | Supplier: Anda
+14. Atenolol 100 mg | NDC: 29300-0412-01 | Manufacturer/Labeler: Unichem Pharmaceuticals (USA), Inc. | Package: 100 | Price: $8.76 | Supplier: SmartSource
+15. Atorvastatin Calcium 10 mg | NDC: 69097-0944-05 | Manufacturer/Labeler: Cipla USA Inc., | Package: 90 | Price: $2.93 | Supplier: Cardinal Health
+16. Atorvastatin Calcium 20 mg | NDC: 31722-0425-10 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 1000 | Price: $46.33 | Supplier: Cardinal Health
+17. Atorvastatin Calcium 80 mg | NDC: 50228-0454-90 | Manufacturer/Labeler: ScieGen Pharmaceuticals, Inc. | Package: 90 | Price: $3.44 | Supplier: API
+18. Rosuvastatin Calcium 20 mg | NDC: 57237-0170-90 | Manufacturer/Labeler: Rising Pharma Holdings, Inc. | Package: 90 | Price: $4.88 | Supplier: McKesson
+19. Rosuvastatin Calcium 5 mg | NDC: 13668-0179-05 | Manufacturer/Labeler: Torrent Pharmaceuticals Limited | Package: 500 | Price: $56.86 | Supplier: API
+20. Rosuvastatin Calcium 10 mg | NDC: 68462-0262-10 | Manufacturer/Labeler: Glenmark Pharmaceutials Inc., USA | Package: 1000 | Price: $73.98 | Supplier: McKesson
+21. Simvastatin 20 mg | NDC: 31722-0512-90 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 90 | Price: $6.34 | Supplier: Anda
+22. Pravastatin Sodium 20 mg | NDC: 60505-0169-07 | Manufacturer/Labeler: Apotex Corp. | Package: 1000 | Price: $84.61 | Supplier: Anda
+23. Metformin 500 mg | NDC: 70010-0491-01 | Manufacturer/Labeler: Granules Pharmaceuticals Inc. | Package: 100 | Price: $5.66 | Supplier: McKesson
+24. Metformin Hydrochloride 1000 mg | NDC: 70010-0065-09 | Manufacturer/Labeler: Granules Pharmaceuticals Inc. | Package: 90 | Price: $6.88 | Supplier: Anda
+25. Glipizide 10 mg | NDC: 64980-0697-50 | Manufacturer/Labeler: Rising Pharma Holdings, Inc. | Package: 500 | Price: $70.1 | Supplier: McKesson
+26. Glimepiride 1 mg | NDC: 55111-0320-05 | Manufacturer/Labeler: Dr. Reddy's Laboratories Limited | Package: 500 | Price: $75.94 | Supplier: Anda
+27. Jardiance 10 mg | NDC: 00597-0152-30 | Manufacturer/Labeler: Boehringer Ingelheim Pharmaceuticals, Inc. | Package: 30 | Price: $576.99 | Supplier: Cardinal Health
+28. Farxiga 5 mg | NDC: 00310-6205-30 | Manufacturer/Labeler: AstraZeneca Pharmaceuticals LP | Package: 30 | Price: $538.17 | Supplier: API
+29. Januvia 25 mg | NDC: 00006-0221-31 | Manufacturer/Labeler: Merck Sharp & Dohme LLC | Package: 30 | Price: $531.17 | Supplier: Cardinal Health
+30. Amoxicillin 500 mg | NDC: 00093-3109-05 | Manufacturer/Labeler: Teva Pharmaceuticals USA, Inc. | Package: 500 | Price: $45.72 | Supplier: Anda
+31. Azithromycin 500 mg | NDC: 00781-8090-31 | Manufacturer/Labeler: Sandoz Inc | Package: 30 | Price: $17.34 | Supplier: Anda
+32. Cephalexin 500 mg | NDC: 65862-0019-01 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 100 | Price: $9.6 | Supplier: API
+33. Doxycycline 100 mg | NDC: 68382-0707-06 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 30 | Price: $0.95 | Supplier: Cardinal Health
+34. Ciprofloxacin 500 mg | NDC: 00143-9928-01 | Manufacturer/Labeler: Hikma Pharmaceuticals USA Inc. | Package: 100 | Price: $6.91 | Supplier: SmartSource
+35. Clindamycin Hydrochloride 300 mg | NDC: 68462-0144-01 | Manufacturer/Labeler: GLENMARK PHARMACEUTICALS INC., USA | Package: 100 | Price: $19.47 | Supplier: Anda
+36. Sertraline Hydrochloride 100 mg | NDC: 70010-0205-10 | Manufacturer/Labeler: Granules Pharmaceuticals Inc. | Package: 1000 | Price: $88.64 | Supplier: Cardinal Health
+37. Sertraline Hydrochloride 25 mg | NDC: 84386-0097-90 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 90 | Price: $15.42 | Supplier: SmartSource
+38. Sertraline Hydrochloride 50 mg | NDC: 84386-0098-30 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 30 | Price: $3.36 | Supplier: Cardinal Health
+39. Escitalopram Oxalate 10 mg | NDC: 53746-0020-05 | Manufacturer/Labeler: Amneal Pharmaceuticals of New York LLC | Package: 500 | Price: $49.78 | Supplier: SmartSource
+40. Escitalopram Oxalate 20 mg | NDC: 69097-0849-07 | Manufacturer/Labeler: Cipla USA Inc. | Package: 100 | Price: $3.52 | Supplier: McKesson
+41. Fluoxetine Hydrochloride 20 mg | NDC: 68180-0999-01 | Manufacturer/Labeler: Lupin Pharmaceuticals, Inc. | Package: 100 | Price: $11.49 | Supplier: McKesson
+42. Bupropion 150 mg | NDC: 68382-0353-10 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 1000 | Price: $167.47 | Supplier: Cardinal Health
+43. Duloxetine 60 mg | NDC: 59651-0282-30 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 30 | Price: $8.24 | Supplier: API
+44. Trazodone Hydrochloride 150 mg | NDC: 70771-1130-01 | Manufacturer/Labeler: Zydus Lifesciences Limited | Package: 100 | Price: $14.58 | Supplier: SmartSource
+45. Gabapentin 100 mg | NDC: 16571-0867-50 | Manufacturer/Labeler: Rising Pharma Holdings, Inc. | Package: 500 | Price: $36.74 | Supplier: API
+46. Gabapentin 300 mg | NDC: 65162-0102-10 | Manufacturer/Labeler: Amneal Pharmaceuticals LLC | Package: 100 | Price: $8.89 | Supplier: SmartSource
+47. Gabapentin 600 mg | NDC: 50228-0177-05 | Manufacturer/Labeler: ScieGen Pharmaceuticals, Inc. | Package: 500 | Price: $47.57 | Supplier: SmartSource
+48. Pregabalin Capsules, Cv 150 mg | NDC: 69097-0682-05 | Manufacturer/Labeler: Cipla USA Inc. | Package: 90 | Price: $23.63 | Supplier: McKesson
+49. Levothyroxine Sodium 112 mcg | NDC: 31722-0289-90 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 90 | Price: $14.63 | Supplier: SmartSource
+50. Levothyroxine Sodium 25 mcg | NDC: 31722-0284-30 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 30 | Price: $5.29 | Supplier: McKesson
+51. Levothyroxine Sodium 100 mcg | NDC: 16729-0451-17 | Manufacturer/Labeler: Accord Healthcare Inc. | Package: 1000 | Price: $213.56 | Supplier: API
+52. Levothyroxine Sodium 50 mcg | NDC: 31722-0285-10 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 1000 | Price: $229.24 | Supplier: McKesson
+53. Omeprazole 20 mg | NDC: 68382-0412-06 | Manufacturer/Labeler: Zydus Pharmaceuticals USA Inc. | Package: 30 | Price: $1.76 | Supplier: Anda
+54. Pantoprazole Sodium 20 mg | NDC: 70010-0190-09 | Manufacturer/Labeler: Granules Pharmaceuticals Inc. | Package: 90 | Price: $4.23 | Supplier: Cardinal Health
+55. Famotidine 40 mg | NDC: 31722-0018-01 | Manufacturer/Labeler: Camber Pharmaceuticals, Inc. | Package: 100 | Price: $5.65 | Supplier: Anda
+56. Montelukast 10 mg | NDC: 33342-0102-15 | Manufacturer/Labeler: Macleods Pharmaceuticals Limited | Package: 500 | Price: $30.91 | Supplier: API
+57. Cetirizine Hcl 10 mg | NDC: 72657-0129-30 | Manufacturer/Labeler: GLENMARK THERAPEUTICS INC., USA | Package: 30 | Price: $4.88 | Supplier: McKesson
+58. Loratadine 10 mg | NDC: 69230-0323-10 | Manufacturer/Labeler: Camber Consumer Care Inc | Package: 1000 | Price: $55.87 | Supplier: Anda
+59. Fluticasone Propionate 50 mcg/spray | NDC: 68462-0918-60 | Manufacturer/Labeler: Glenmark Pharmaceuticals Inc., USA | Package: 1 | Price: $8.95 | Supplier: Anda
+60. Albuterol 90 mcg/actuation | NDC: 69097-0021-60 | Manufacturer/Labeler: Cipla USA Inc. | Package: 1 | Price: $37.06 | Supplier: API
+61. Prednisone 5 mg | NDC: 00054-9828-25 | Manufacturer/Labeler: Hikma Pharmaceuticals USA Inc. | Package: 100 | Price: $18.01 | Supplier: SmartSource
+62. Prednisone 10 mg | NDC: 59651-0487-05 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 500 | Price: $84.62 | Supplier: SmartSource
+63. Prednisone 20 mg | NDC: 00054-9818-25 | Manufacturer/Labeler: Hikma Pharmaceuticals USA Inc. | Package: 100 | Price: $7.81 | Supplier: Cardinal Health
+64. Meloxicam 15 mg | NDC: 65841-0051-01 | Manufacturer/Labeler: Zydus Lifesciences Limited | Package: 100 | Price: $6.78 | Supplier: Anda
+65. Ibuprofen 400 mg | NDC: 62207-0354-47 | Manufacturer/Labeler: Granules India Limited | Package: 500 | Price: $22.69 | Supplier: SmartSource
+66. Ibuprofen 800 mg | NDC: 62207-0356-43 | Manufacturer/Labeler: Granules India Limited | Package: 100 | Price: $5.3 | Supplier: McKesson
+67. Ibuprofen 600 mg | NDC: 69238-1102-05 | Manufacturer/Labeler: Amneal Pharmaceuticals NY LLC | Package: 500 | Price: $90.02 | Supplier: Cardinal Health
+68. Ondansetron 8 mg | NDC: 68462-0106-30 | Manufacturer/Labeler: Glenmark Pharmaceuticals Inc., USA | Package: 30 | Price: $9.92 | Supplier: Anda
+69. Hydroxyzine Hydrochloride 10 mg | NDC: 59651-0499-05 | Manufacturer/Labeler: Aurobindo Pharma Limited | Package: 500 | Price: $52.72 | Supplier: API
+70. Tamsulosin Hydrochloride 0.4 mg | NDC: 00781-2076-92 | Manufacturer/Labeler: Sandoz Inc | Package: 90 | Price: $5.86 | Supplier: API
+71. Finasteride 1 mg | NDC: 16729-0089-15 | Manufacturer/Labeler: Accord Healthcare, Inc. | Package: 90 | Price: $3.16 | Supplier: API
+72. Clopidogrel 75 mg | NDC: 13668-0141-90 | Manufacturer/Labeler: Torrent Pharmaceuticals Limited | Package: 90 | Price: $16.28 | Supplier: API
+73. Eliquis 2.5 mg | NDC: 00003-0893-21 | Manufacturer/Labeler: E.R. Squibb & Sons, L.L.C. | Package: 60 | Price: $592.34 | Supplier: API
+74. Hydrocortisone 2.5% | NDC: 51672-3003-00 | Manufacturer/Labeler: Sun Pharmaceutical Industries, Inc. | Package: 1 | Price: $5.58 | Supplier: API
+75. Triamcinolone Acetonide 0.1% | NDC: 51672-1282-08 | Manufacturer/Labeler: Sun Pharmaceutical Industries, Inc. | Package: 1 | Price: $5.07 | Supplier: Anda
+76. Clotrimazole 1% | NDC: 51672-1275-06 | Manufacturer/Labeler: Sun Pharmaceutical Industries, Inc. | Package: 1 | Price: $5.73 | Supplier: McKesson
+77. Mupirocin 2% | NDC: 00093-1010-42 | Manufacturer/Labeler: Teva Pharmaceuticals USA, Inc. | Package: 1 | Price: $9.65 | Supplier: Cardinal Health
+78. Ketoconazole 2% | NDC: 51672-1298-02 | Manufacturer/Labeler: Sun Pharmaceutical Industries, Inc. | Package: 1 | Price: $14.34 | Supplier: Anda
+79. Nystatin 100,000 units/g | NDC: 51672-1289-02 | Manufacturer/Labeler: Sun Pharmaceutical Industries, Inc. | Package: 1 | Price: $5.83 | Supplier: API
+80. Amoxicillin 400 mg/5 mL | NDC: 00093-4161-78 | Manufacturer/Labeler: Teva Pharmaceuticals USA, Inc. | Package: 1 | Price: $6.62 | Supplier: API
+81. Cephalexin 250 mg/5 mL | NDC: 00093-4177-74 | Manufacturer/Labeler: Teva Pharmaceuticals USA, Inc. | Package: 1 | Price: $9.24 | Supplier: Anda
+
+Total medications ready: 81
+
+Insert these medications into the demo pharmacy? (yes/no): 
+Successfully inserted 81 medications.
